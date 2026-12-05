@@ -1,5 +1,5 @@
-import PagePlaceholder from "@/app/components/PagePlaceholder";
+import BuildPlanner from "@/app/builds/BuildPlanner";
 
 export default function Page() {
-  return <PagePlaceholder title="New build" />;
+  return <BuildPlanner buildId={null} />;
 }

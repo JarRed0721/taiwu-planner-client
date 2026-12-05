@@ -1,5 +1,5 @@
-import PagePlaceholder from "@/app/components/PagePlaceholder";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <PagePlaceholder title="Search" />;
+  redirect("/search/skills");
 }

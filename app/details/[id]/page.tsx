@@ -1,6 +1,6 @@
-import PagePlaceholder from "@/app/components/PagePlaceholder";
+import DetailView from "@/app/details/DetailView";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <PagePlaceholder title="Item details" note={`id: ${id}`} />;
+  return <DetailView id={id} />;
 }

@@ -1,14 +1,26 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { errorMessage } from "@/app/lib/http";
 import { signin } from "@/app/users/client";
 import { useAccount } from "@/app/users/AccountContext";
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
+  );
+}
+
+const safeNext = (value: string | null) =>
+  value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+
+function LoginForm() {
   const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
   const { setCurrentUser } = useAccount();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -22,7 +34,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       setCurrentUser(await signin(username, password));
-      router.push("/");
+      router.push(next);
     } catch (e) {
       setError(errorMessage(e));
     } finally {

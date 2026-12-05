@@ -8,7 +8,7 @@ export default function NavBar() {
 
   return (
     <header className="border-b border-gray-300 bg-white">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
+      <nav className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
         <Link href="/" className="font-bold">Taiwu Build Planner</Link>
         <Link href="/" className="hover:underline">Home</Link>
         <Link href="/search" className="hover:underline">Search</Link>

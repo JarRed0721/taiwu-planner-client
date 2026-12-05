@@ -1,5 +1,10 @@
-import PagePlaceholder from "@/app/components/PagePlaceholder";
+import { Suspense } from "react";
+import HomeView from "@/app/home/HomeView";
 
 export default function Page() {
-  return <PagePlaceholder title="Home" />;
+  return (
+    <Suspense fallback={null}>
+      <HomeView />
+    </Suspense>
+  );
 }
