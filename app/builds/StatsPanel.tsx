@@ -72,7 +72,7 @@ function StatList({
     <div>
       <h3 className="border-b border-gray-300 pb-0.5 text-sm font-bold">{group.title}</h3>
       <dl
-        className={`mt-1.5 grid gap-x-4 gap-y-1.5 ${columns === 2 ? "grid-cols-2" : "grid-cols-1"}`}
+        className={`mt-1.5 grid gap-x-4 gap-y-1.5 ${columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}
       >
         {group.stats.map((def) => (
           <div key={def.key} className="flex items-baseline justify-between gap-2">
@@ -101,7 +101,7 @@ export default function StatsPanel({ className = "", stats, onChange }: Props) {
       <h3 className="mt-3 border-b border-gray-300 pb-0.5 text-sm font-bold">
         {bi("Primary Attributes", "主要属性")}
       </h3>
-      <div className="mt-1 grid grid-flow-col grid-rows-3 gap-x-4 gap-y-1">
+      <div className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-flow-col sm:grid-cols-none sm:grid-rows-3">
         {PRIMARY_STATS.map((stat) => (
           <NumberRow
             key={stat.key}
@@ -114,7 +114,7 @@ export default function StatsPanel({ className = "", stats, onChange }: Props) {
       </div>
 
       <h3 className="mt-3 border-b border-gray-300 pb-0.5 text-sm font-bold">{bi("True Qi", "真气")}</h3>
-      <div className="mt-1 grid grid-flow-col grid-rows-2 gap-x-4 gap-y-1">
+      <div className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-flow-col sm:grid-cols-none sm:grid-rows-2">
         {QI_TYPES.map((qi) => (
           <NumberRow
             key={qi.key}
@@ -126,7 +126,7 @@ export default function StatsPanel({ className = "", stats, onChange }: Props) {
         ))}
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+      <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
         <StatList group={attack} stats={stats} columns={1} />
         <StatList group={defense} stats={stats} columns={1} />
         <StatList group={hit} stats={stats} columns={1} />

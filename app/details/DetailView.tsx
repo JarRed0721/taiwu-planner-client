@@ -167,11 +167,11 @@ export default function DetailView({ id }: { id: string }) {
         </Link>
       </p>
 
-      <header className="mt-4 flex items-center gap-4">
+      <header className="mt-4 flex flex-wrap items-center gap-4">
         {item.kind === "skill" && (
           <ItemIcon itemId={item.id} name={item.name} element={element} size={88} />
         )}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-48 flex-1">
           <h1 className="text-2xl font-bold">{item.name}</h1>
           <p className="mt-1 text-gray-700">{tags.join(" · ")}</p>
         </div>
