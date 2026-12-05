@@ -161,7 +161,7 @@ export default function ProfileView({ userId }: { userId: number }) {
         <GroupBody
           group={favorites}
           empty={t("profile.noFavorites")}
-          emptyLink={isMe ? { href: "/search/skills", label: t("profile.findItems") } : undefined}
+          emptyLink={isMe ? { href: "/search", label: t("profile.findItems") } : undefined}
         >
           <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {favorites.items.map((item) => (

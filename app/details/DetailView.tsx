@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import ItemIcon from "@/app/components/ItemIcon";
+import ItemBuilds from "@/app/details/ItemBuilds";
 import { fetchGameItem, type GameItem } from "@/app/game/client";
 import {
   categoryLabel,
@@ -48,7 +49,7 @@ const translateValue = (key: string, value: string | number | boolean): string =
 };
 
 const backHref = (item: GameItem) =>
-  item.kind === "skill" ? "/search/skills" : `/search/equipment?kind=${item.kind}`;
+  item.kind === "skill" ? "/search" : `/search?kind=${item.kind}`;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -127,7 +128,7 @@ export default function DetailView({ id }: { id: string }) {
           {loaded.notFound ? t("details.notFound") : loaded.error}
         </p>
         <p className="mt-3">
-          <Link href="/search/skills" className="text-blue-700 underline">
+          <Link href="/search" className="text-blue-700 underline">
             ◀ {t("details.back")}
           </Link>
         </p>
@@ -181,6 +182,8 @@ export default function DetailView({ id }: { id: string }) {
       <Section title={t("details.description")}>
         <p className="whitespace-pre-line">{description || t("details.noDescription")}</p>
       </Section>
+
+      <ItemBuilds itemId={item.id} />
 
       {requirements.length > 0 && (
         <Section title={t("details.requirements")}>

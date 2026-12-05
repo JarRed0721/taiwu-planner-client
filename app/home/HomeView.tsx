@@ -38,7 +38,7 @@ export default function HomeView() {
           <Link href="/builds/new" className="rounded bg-gray-900 px-4 py-2 text-white hover:bg-gray-700">
             {t("home.newBuild")}
           </Link>
-          <Link href="/search/skills" className="rounded border border-gray-400 px-4 py-2 hover:bg-gray-100">
+          <Link href="/search" className="rounded border border-gray-400 px-4 py-2 hover:bg-gray-100">
             {t("home.searchGame")}
           </Link>
         </div>

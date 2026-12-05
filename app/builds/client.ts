@@ -80,3 +80,20 @@ export const searchBuilds = async (params: BuildSearchParams): Promise<BuildSear
   const { data } = await http.get("/builds", { params: clean });
   return data;
 };
+
+export type ItemBuild = {
+  id: number;
+  title: string;
+  updatedAt: string;
+  ownerId: number;
+  ownerUsername: string;
+  ownerDisplayName: string | null;
+  saveCount: number;
+};
+
+export const fetchBuildsUsingItem = async (
+  itemId: string,
+): Promise<{ builds: ItemBuild[]; total: number }> => {
+  const { data } = await http.get(`/game/items/${encodeURIComponent(itemId)}/builds`);
+  return data;
+};

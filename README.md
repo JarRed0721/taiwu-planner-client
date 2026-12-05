@@ -25,8 +25,8 @@ Unsaved planner changes are kept in the browser tab, so logging in from the plan
 |---|---|
 | `/` | Home: introduction, your recent and saved builds, and a build search with sorting |
 | `/login`, `/register` | Log in and register |
-| `/search/skills`, `/search/equipment` | Search the game data, with filters kept in the URL |
-| `/details/:id` | Details of a skill or item, with a favorite button |
+| `/search` | Search the game data: skills by default, equipment with `?kind=weapon`, `armor` or `accessory`; criteria and filters kept in the URL |
+| `/details/:id` | Details of a skill or item, with a favorite button and the builds that use it (linking to the builds and their authors) |
 | `/builds/new`, `/builds/:id` | Build planner: skills, equipment, base stats and an estimated stats panel |
 | `/profile`, `/profile/:id` | Your profile or another user's: created builds, saved builds, favorite items |
 | `/admin/users` | User management (admins only) |

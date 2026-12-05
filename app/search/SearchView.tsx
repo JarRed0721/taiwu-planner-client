@@ -36,19 +36,15 @@ type SearchState = {
   error?: string;
 };
 
-export default function SearchView({ mode }: { mode: Mode }) {
+export default function SearchView() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
 
   const get = (name: string) => params.get(name) ?? "";
   const requestedKind = get("kind");
-  const kind =
-    mode === "skills"
-      ? "skill"
-      : (EQUIPMENT_KINDS as readonly string[]).includes(requestedKind)
-        ? requestedKind
-        : "weapon";
+  const kind = (EQUIPMENT_KINDS as readonly string[]).includes(requestedKind) ? requestedKind : "skill";
+  const mode: Mode = kind === "skill" ? "skills" : "equipment";
   const criteria = get("criteria");
   const page = Math.max(1, parseInt(get("page"), 10) || 1);
 
@@ -161,10 +157,10 @@ export default function SearchView({ mode }: { mode: Mode }) {
       <h1 className="text-2xl font-bold">{t("nav.search")}</h1>
 
       <div className="mt-4 flex gap-1 border-b border-gray-400">
-        <Link href="/search/skills" className={tabClass(mode === "skills")}>
+        <Link href="/search" className={tabClass(mode === "skills")}>
           {t("search.skills")}
         </Link>
-        <Link href="/search/equipment" className={tabClass(mode === "equipment")}>
+        <Link href="/search?kind=weapon" className={tabClass(mode === "equipment")}>
           {t("search.equipment")}
         </Link>
       </div>

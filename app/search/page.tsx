@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import SearchView from "@/app/search/SearchView";
 
 export default function Page() {
-  redirect("/search/skills");
+  return (
+    <Suspense fallback={null}>
+      <SearchView />
+    </Suspense>
+  );
 }
